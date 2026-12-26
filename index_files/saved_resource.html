@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<!-- saved from url=(0189)https://codex-inline-visualization-bccc7cf28cc70062.web-sandbox.oaiusercontent.com/?app=skybridge&locale=pt-PT&deviceType=desktop&unsafeSkipTargetOriginCheck=true&backgroundMode=transparent -->
+<html lang="pt-PT" class="transparentSkybridgeBackground desktopSkybridge light" data-theme="light" style="color-scheme: light; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16794b">
+<title>Alendário</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./css2" rel="stylesheet">
+<link rel="stylesheet" href="./all.min.css">
+
+<style>
+:root{
+    --verde:#16794b;
+    --verde-hover:#10613b;
+    --verde-claro:#e8f4ed;
+    --texto:#202b24;
+    --secundario:#859087;
+    --fundo:#f5f8f6;
+    --branco:#fff;
+    --borda:#e8ede9;
+    --vermelho:#d85b5b;
+    --sombra:0 5px 25px rgba(22,55,36,.045);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",sans-serif;background:var(--fundo);color:var(--texto);font-size:14px}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.app{width:100%;min-height:100vh;margin:0;padding:65px 0 0 68px}
+#headerGat{
+    position:fixed;top:0;left:0;right:0;width:100%;height:64px;padding:0 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    color:var(--texto);background:#fff;border-bottom:1px solid var(--borda);
+    box-shadow:0 3px 14px rgba(22,55,36,.055);z-index:1000
+}
+#menuGat{
+    position:fixed;top:64px;left:0;bottom:0;width:68px;height:calc(100vh - 64px);height:calc(100dvh - 64px);
+    box-sizing:border-box;padding:16px 8px;color:var(--texto);background:#fff;
+    border-right:1px solid var(--borda);overflow-y:auto;overflow-x:hidden;z-index:900;
+    box-shadow:0 3px 14px rgba(22,55,36,.055)
+}
+#menuGat{transition:width 250ms ease}
+#menuGat .nav-item{width:100%;min-height:48px;margin:0 0 5px;border:0;border-radius:11px;background:transparent;
+    color:var(--secundario);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;
+    padding:0;font-size:0;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+#menuGat .nav-item span{display:none}
+#menuGat .nav-item i{font-size:18px;flex:0 0 20px;text-align:center}
+#menuGat .nav-item:hover{background:#f1f6f3;color:var(--verde)}
+#menuGat .nav-item.active{background:var(--verde-claro);color:var(--verde);font-weight:700}
+#menuGat:hover,#menuGat:focus-within{width:240px}
+#menuGat:hover .nav-item,#menuGat:focus-within .nav-item{justify-content:flex-start;padding:0 15px;gap:12px;font-size:11px}
+#menuGat:hover .nav-item span,#menuGat:focus-within .nav-item span{display:inline}
+#menuGat:hover .nav-item i,#menuGat:focus-within .nav-item i{width:20px}
+body:has(#menuGat:hover) .app,body:has(#menuGat:focus-within) .app{padding-left:240px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{
+    width:42px;height:42px;background:var(--verde-claro);color:var(--verde);
+    border-radius:13px;display:grid;place-items:center;font-size:19px
+}
+.logo strong{display:block;font-size:15px}
+.logo small{color:var(--secundario);font-size:11px}
+.icon-btn{
+    width:39px;height:39px;border:0;border-radius:11px;
+    background:#f4f7f5;color:#647168;transition:.2s
+}
+.icon-btn:hover{background:var(--verde-claro);color:var(--verde)}
+main{width:100%;max-width:1180px;margin:0 auto;padding:30px 35px}
+.page{display:none}
+.page.active{display:block}
+.eyebrow{color:var(--verde);font-size:10px;font-weight:700;letter-spacing:1.5px}
+h1{font-size:27px;margin:5px 0;letter-spacing:-.7px}
+h2{font-size:17px}
+.subtitle{color:var(--secundario);font-size:12px}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.today-label{
+    background:white;border:1px solid var(--borda);padding:10px 13px;
+    border-radius:11px;color:var(--secundario);font-size:11px
+}
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:19px}
+.summary-card{
+    position:relative;background:white;border:1px solid var(--borda);
+    border-radius:15px;padding:18px;box-shadow:var(--sombra)
+}
+.summary-card span{display:block;color:var(--secundario);font-size:11px}
+.summary-card strong{display:block;font-size:25px;margin:7px 0 2px}
+.summary-card small{color:#a0aaa3;font-size:10px}
+.summary-card i{position:absolute;top:18px;right:18px;font-size:18px;color:#c5d8cc}
+.positive{color:var(--verde)}
+.negative{color:var(--vermelho)}
+.panel{
+    background:white;border:1px solid var(--borda);border-radius:17px;
+    padding:22px;margin-bottom:18px;box-shadow:var(--sombra)
+}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
+.month-controls{display:flex;gap:7px}
+.month-controls button,.period-calendar-head button{
+    width:34px;height:34px;border:0;border-radius:10px;
+    background:#f4f7f5;color:#647168
+}
+.month-controls button:hover,.period-calendar-head button:hover{background:var(--verde-claro);color:var(--verde)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekdays{margin-bottom:9px}
+.weekdays span{text-align:center;color:#9aa39d;font-size:9px;font-weight:700;padding:7px 0}
+.calendar-day{
+    min-height:65px;border:1px solid transparent;border-radius:11px;
+    background:#fafcfb;color:var(--texto);padding:8px 7px;text-align:left;transition:.15s
+}
+.calendar-day:hover{filter:brightness(.97);border-color:#b9d9c5}
+.calendar-day.selected{border:1.5px solid var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.calendar-day.other-month{opacity:.3}
+.day-number{font-size:12px;font-weight:600}
+.day-description{display:block;margin-top:9px;font-size:9px;color:var(--secundario)}
+.calendar-day.type-trabalho{background:#f0f7f2}
+.calendar-day.type-folga{background:#f0f2f1}
+.calendar-day.type-feriado{background:#edf4fc}
+.calendar-day.type-licenca{background:#f3effa}
+.calendar-day.type-baixa{background:#fcefee}
+.calendar-day.type-recuperacao{background:#fff5e8}
+.calendar-day.type-ferias{background:#fff6e8}
+.calendar-day.type-nojo{background:#f1eff5}
+.calendar-day.type-ahp{background:#edf5f5}
+.calendar-day.type-empresa{background:#eef2fa}
+.calendar-day.type-fj{background:#f8f2e9}
+.calendar-day.type-fi{background:#fceeee}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 13px;margin-top:18px}
+.legend span{display:flex;align-items:center;gap:7px;color:var(--secundario);font-size:10px}
+.legend i{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.day-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.status{padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;background:var(--verde-claro);color:var(--verde)}
+.timer-card{
+    background:#f3f8f5;border:1px solid #e5eee8;border-radius:15px;
+    padding:19px;display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.timer-content{flex:1;min-width:0}
+.timer-copy span{display:block;color:var(--secundario);font-size:9px;font-weight:700;letter-spacing:1px}
+.timer-copy strong{display:block;font-size:27px;margin:5px 0;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.timer-copy small{color:var(--secundario);font-size:10px}
+.timer-btn{
+    border:0;border-radius:12px;padding:14px 18px;background:var(--verde);
+    color:white;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-size:12px;font-weight:700;min-width:112px;transition:.2s
+}
+.timer-btn:hover{background:var(--verde-hover)}
+.timer-btn.checkout{background:var(--vermelho)}
+.timer-btn:disabled{opacity:.4;cursor:not-allowed}
+.today-records{margin-top:13px}
+.record-line{display:flex;justify-content:space-between;padding:11px 3px;border-bottom:1px solid #f0f3f1;font-size:11px}
+.record-line:last-child{border-bottom:0}
+.record-line span{color:var(--secundario)}
+.empty{padding:12px 0;color:#9aa39d;font-size:11px}
+.planned-info{
+    margin-top:13px;padding-top:11px;border-top:1px solid #dfe9e2;
+}
+.planned-info-labels{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}
+.planned-info span{display:block;color:var(--secundario);font-size:10px;margin:0}
+.planned-info strong{font-size:15px;font-weight:700}
+@media(max-width:600px){.planned-info strong{font-size:14px}.planned-info-labels{gap:7px}}
+.text-btn{border:0;background:transparent;color:var(--verde);font-size:11px;font-weight:600}
+.bottom-nav{display:none}
+.nav-item{border:0;background:transparent;color:#929c95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:500}
+.nav-item i{font-size:19px}
+.nav-item.active{color:var(--verde);font-weight:700}
+.nav-item{
+    border:0;background:transparent;color:#929c95;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:5px;font-size:10px;font-weight:500
+}
+.nav-item i{font-size:19px}
+.nav-item.active{color:var(--verde);font-weight:700}
+.page-heading{margin-bottom:23px}
+.page-heading p{color:var(--secundario);font-size:12px;margin-top:6px}
+.record-list{display:grid;gap:10px}
+.record-card{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    border:1px solid var(--borda);border-radius:12px;padding:14px
+}
+.record-card strong{display:block;font-size:12px}
+.record-card small{display:block;margin-top:5px;color:var(--secundario);font-size:10px}
+.record-hours{color:var(--verde);font-size:12px;font-weight:700;white-space:nowrap}
+.home-back-bar{
+    display:none;align-items:center;gap:12px;margin:0 0 18px;
+    padding:11px 13px;background:white;border:1px solid var(--borda);
+    border-radius:12px
+}
+.home-back-bar.visible{display:flex}
+.back-btn{
+    display:flex;align-items:center;gap:8px;border:0;background:transparent;
+    color:var(--verde);font-size:11px;font-weight:700
+}
+.home-back-bar>span{margin-left:auto;color:var(--secundario);font-size:10px}
+.absence-panel-heading{gap:12px;flex-wrap:wrap}
+.absence-filter{display:flex;align-items:center;gap:8px}
+.absence-filter label{font-size:10px;color:var(--secundario)}
+.summary-month-panel{display:flex;justify-content:flex-end;margin-bottom:13px;padding:14px 18px}
+.month-picker-wrap{display:flex;align-items:center;gap:8px}
+.month-picker-wrap label{font-size:10px;color:var(--secundario)}
+.month-picker{
+    border:1px solid var(--borda);border-radius:9px;background:#f8faf8;
+    padding:9px 10px;color:var(--texto);font-size:11px
+}
+.absence-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}
+.absence-action{
+    display:flex;align-items:center;gap:10px;background:white;
+    border:1px solid var(--borda);border-radius:12px;padding:15px;
+    font-size:11px;font-weight:600;color:var(--texto);text-align:left
+}
+.absence-action i:first-child{color:var(--verde);font-size:17px}
+.absence-action i:last-child{margin-left:auto;color:#aab4ad}
+.absence-action:hover{border-color:#b9d9c5;background:#fbfefc}
+.recurring-action{
+    width:100%;display:flex;align-items:center;gap:12px;
+    border:1px dashed #b9d9c5;background:#f5faf6;border-radius:12px;
+    padding:15px;margin-bottom:19px;text-align:left;color:var(--texto)
+}
+.recurring-action>i{font-size:19px;color:var(--verde)}
+.recurring-action strong{display:block;font-size:11px}
+.recurring-action small{display:block;color:var(--secundario);font-size:10px;margin-top:4px}
+.recurring-action .fa-chevron-right{margin-left:auto;color:#aab4ad;font-size:12px}
+.report-panel p{color:var(--secundario);font-size:12px;line-height:1.6;margin:10px 0 16px}
+.report-detail-panel{overflow:hidden}
+.report-table-wrap{width:100%;overflow-x:auto;margin-top:15px}
+.report-table{width:100%;border-collapse:collapse;min-width:720px;font-size:10px}
+.report-table th{padding:11px 9px;background:#f5f8f6;color:#68756c;text-align:left;font-size:9px;white-space:nowrap}
+.report-table td{padding:10px 9px;border-bottom:1px solid #edf1ee;white-space:nowrap}
+.report-table tbody tr:last-child td{border-bottom:0}
+.report-table .numeric{text-align:right;font-variant-numeric:tabular-nums}
+.report-table .day-name{color:var(--secundario);font-size:9px}
+.report-table .report-balance{font-weight:700}
+.report-table .report-balance.positive{color:var(--verde)}
+.report-table .report-balance.negative{color:var(--vermelho)}
+.report-table .absence-row td{color:#8b958e;background:#fafbfa}
+.report-table .pending{color:#a0aaa3;font-style:italic}
+.report-footnote{margin-top:12px;color:var(--secundario);font-size:10px;line-height:1.5}
+.primary-btn,.secondary-btn{border:0;border-radius:10px;padding:12px 16px;font-size:11px;font-weight:700}
+.primary-btn{background:var(--verde);color:white}
+.primary-btn:disabled{opacity:.4;cursor:not-allowed}
+.secondary-btn{background:#f0f3f1;color:#58645c}
+.modal-backdrop{
+    display:none;position:fixed;inset:0;background:rgba(16,30,21,.45);
+    z-index:30;align-items:center;justify-content:center;padding:18px
+}
+.modal-backdrop.open{display:flex}
+.modal{
+    width:100%;max-width:470px;background:white;border-radius:18px;
+    padding:23px;box-shadow:0 20px 70px rgba(0,0,0,.2);
+    max-height:90vh;overflow-y:auto
+}
+.modal-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal label{display:block;color:#58645c;font-size:11px;font-weight:600;margin-bottom:14px}
+.modal input,.modal select,.modal textarea{
+    display:block;width:100%;margin-top:7px;padding:11px 12px;
+    border:1px solid #dfe7e1;border-radius:9px;background:white;color:var(--texto);font-size:12px
+}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--verde)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}
+.period-intro{color:var(--secundario);font-size:11px;line-height:1.6;margin:-7px 0 15px}
+.period-selection{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.period-date{padding:11px;background:#f5f8f6;border:1px solid var(--borda);border-radius:10px}
+.period-date span{display:block;color:var(--secundario);font-size:9px;margin-bottom:5px}
+.period-date strong{font-size:12px}
+.period-calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.period-calendar-head strong{font-size:13px}
+.period-calendar-head button{width:30px;height:30px}
+.period-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.period-weekday{text-align:center;color:#9aa39d;font-size:9px;font-weight:700;padding:5px 0}
+.period-day{min-height:36px;border:1px solid transparent;border-radius:8px;background:#f7faf8;color:var(--texto);font-size:11px}
+.period-day:hover{background:var(--verde-claro)}
+.period-day.muted{opacity:.3}
+.period-day.range{background:#e8f4ed;color:var(--verde)}
+.period-day.start,.period-day.end{background:var(--verde);color:white}
+.period-hint{color:var(--secundario);font-size:10px;margin-top:12px;line-height:1.5}
+.weekday-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 15px}
+.weekday-option{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 5px;background:#f6f9f7;border:1px solid var(--borda);
+    border-radius:9px;font-size:10px;color:#58645c;cursor:pointer
+}
+.weekday-option input{width:auto;margin:0;accent-color:var(--verde)}
+.quick-days{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.quick-days button{
+    border:1px solid var(--borda);background:white;border-radius:8px;
+    padding:8px 10px;font-size:10px;color:#58645c
+}
+.quick-days button:hover{border-color:var(--verde);color:var(--verde)}
+.toast{
+    position:fixed;left:50%;bottom:94px;transform:translate(-50%,15px);
+    background:#20352a;color:white;padding:12px 17px;border-radius:10px;
+    font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:40;
+    text-align:center;width:max-content;max-width:90%
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.floating-punch{
+    display:none;position:fixed;right:22px;bottom:94px;width:61px;height:61px;
+    border:0;border-radius:20px;background:var(--verde);color:white;
+    font-size:22px;box-shadow:0 7px 22px rgba(22,121,75,.28);z-index:20;transition:.2s
+}
+.floating-punch:active{transform:scale(.94)}
+.floating-punch.checkout{background:var(--vermelho)}
+.floating-punch:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+@media(min-width:601px){.bottom-nav{display:none}#headerGat .logo small{display:block}}
+@media(max-width:600px){
+    #headerGat{
+        position:fixed!important;left:8px;right:8px;bottom:env(safe-area-inset-bottom);top:auto!important;
+        width:auto!important;height:28px!important;box-sizing:border-box;padding:4px 12px;
+        background:#fff;color:var(--secundario);border:1px solid #303640;border-top:1px solid #303640;
+        border-radius:0 0 17px 17px;z-index:1000;justify-content:center;box-shadow:none
+    }
+    #headerGat .logo{gap:7px}
+    #headerGat .logo-icon{width:17px;height:17px;border-radius:4px;font-size:9px;background:transparent}
+    #headerGat .logo strong{font-size:10px;line-height:1}
+    #headerGat .logo small{display:none}
+    #menuGat{display:none}
+    .app{padding:0 0 126px;margin:0}
+    .welcome{display:none!important}
+    main{padding:20px 14px 35px}
+    h1{font-size:23px}
+    .summary-grid{gap:7px}
+    .summary-card{padding:13px 10px;border-radius:12px}
+    .summary-card strong{font-size:19px}
+    .summary-card span,.summary-card small{font-size:9px}
+    .summary-card i{top:11px;right:10px;font-size:13px}
+    .panel{padding:16px 12px}
+    .calendar-grid{gap:4px}
+    .calendar-day{min-height:53px;padding:7px 5px}
+    .day-description{font-size:8px}
+    .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .timer-card{padding:14px 11px}
+    .timer-copy strong{font-size:21px}
+    .timer-btn{min-width:90px;padding:12px 9px;font-size:10px}
+    .timer-card .timer-btn{display:none}
+    .absence-actions{grid-template-columns:1fr}
+    .form-row{gap:8px}
+    .floating-punch{display:grid;place-items:center}
+    .app{padding-bottom:126px}
+    .bottom-nav{display:grid;position:fixed;bottom:30px;left:0;transform:none;width:100%;max-width:none;height:68px;padding:7px 10px;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--borda);z-index:15}
+    .bottom-nav .nav-item{flex-direction:row;gap:7px;font-size:10px}
+    .bottom-nav .nav-item i{font-size:17px}
+    .nav-item{flex-direction:row;gap:7px;font-size:10px}
+    .nav-item i{font-size:17px}
+    .toast{bottom:178px}
+    .period-day{min-height:34px}
+    .weekday-options{grid-template-columns:repeat(2,1fr)}
+    .month-picker-wrap{align-items:flex-start;flex-direction:column}
+    .absence-filter{align-items:flex-start;flex-direction:column;gap:5px}
+    .absence-filter select{max-width:100%}
+    .summary-month-panel{justify-content:flex-start}
+    .home-back-bar{align-items:flex-start;flex-direction:column;gap:7px}
+    .home-back-bar>span{margin-left:0}
+    .report-table{min-width:690px}
+}
+@media print{
+    @page{size:A4 portrait;margin:14mm}
+    body{background:white;color:#202b24;font-size:10px}
+    #headerGat,#menuGat,.bottom-nav,.month-controls,.timer-btn,.icon-btn,.text-btn,.floating-punch,
+    #exportBtn,.summary-month-panel{display:none!important}
+    .app{max-width:none;min-height:0;padding:0}
+    main{max-width:none;padding:0}
+    .page{display:none!important}
+    #summaryPage{display:block!important}
+    .page-heading{margin-bottom:14px}
+    .page-heading h1{font-size:22px}
+    .page-heading p{font-size:10px}
+    .summary-grid{gap:8px;margin-bottom:12px}
+    .summary-card{padding:12px;border:1px solid #dfe6e1;box-shadow:none;break-inside:avoid}
+    .summary-card strong{font-size:19px}
+    .summary-card i{display:none}
+    .panel{padding:14px;margin-bottom:12px;border:1px solid #dfe6e1;box-shadow:none;break-inside:avoid}
+    .report-panel p{margin:6px 0 0;font-size:10px}
+    .report-detail-panel{break-inside:auto}
+    .report-table-wrap{overflow:visible}
+    .report-table{min-width:0;width:100%;font-size:8px}
+    .report-table th,.report-table td{padding:6px 5px}
+    .report-table th{font-size:7px}
+    .report-table tr{break-inside:avoid}
+    .report-footnote{font-size:8px}
+}
+</style>
+<style>html, body, #root {
+      margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0;
+      
+    }
+html,body,#root{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}html,body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Helvetica Neue,Arial,sans-serif!important}button,input,textarea,select{font-family:inherit}html{background-color:transparent}html.chatgptOled.dark,html.mobileSkybridge.dark{background-color:#000}@supports (font: -apple-system-body){html.mobileSkybridge{font:-apple-system-body}}html.desktopSkybridge.dark{background-color:#1e1e1e}html.transparentSkybridgeBackground,html.transparentSkybridgeBackground.dark{background-color:transparent}html.androidSkybridge,html.androidSkybridge body,html.androidSkybridge *{-webkit-tap-highlight-color:rgba(255,255,255,0)}html.androidSkybridge *::selection,html.androidSkybridge *::-moz-selection{background:#fff0;color:inherit}</style></head>
+
+<body>
+<div class="app">
+
+<header id="headerGat">
+    <div class="logo">
+        <div class="logo-icon"><i class="fa-regular fa-calendar-check"></i></div>
+        <div><strong>Alendário</strong><small>Jornada pessoal</small></div>
+    </div>
+</header>
+<nav id="menuGat" aria-label="Navegação principal">
+    <button class="nav-item active" data-page="homePage" title="Início"><i class="fa-regular fa-calendar-days"></i><span>Início</span></button>
+    <button class="nav-item" data-page="pointsPage" title="Pontos"><i class="fa-regular fa-clock"></i><span>Pontos</span></button>
+    <button class="nav-item" data-page="absencePage" title="Ausências"><i class="fa-solid fa-umbrella-beach"></i><span>Ausências</span></button>
+    <button class="nav-item" data-page="summaryPage" title="Resumo"><i class="fa-solid fa-chart-simple"></i><span>Resumo</span></button>
+</nav>
+
+<main>
+
+<!-- INÍCIO -->
+<section class="page active" id="homePage">
+
+    <div class="welcome">
+        <div>
+            <span class="eyebrow">SEU PAINEL</span>
+            <h1>Olá! 👋</h1>
+            <p class="subtitle">Acompanhe sua jornada de trabalho.</p>
+        </div>
+        <div class="today-label" id="todayLabel">06/12/2026</div>
+    </div>
+
+    <div class="home-back-bar" id="homeBackBar">
+        <button type="button" class="back-btn" id="backToAbsences">
+            <i class="fa-solid fa-chevron-left"></i>
+            <span>Voltar para ausências</span>
+        </button>
+        <span id="viewingPeriodLabel"></span>
+    </div>
+
+    <!-- REGISTROS DO DIA PRIMEIRO -->
+    <section class="panel">
+        <div class="day-heading">
+            <div>
+                <span class="eyebrow">REGISTROS DO DIA</span>
+                <h2 id="selectedDateTitle">domingo, 06/12/2026</h2>
+            </div>
+            <span class="status" id="dayStatus">Trabalho</span>
+        </div>
+
+        <div class="timer-card">
+            <div class="timer-content">
+                <div class="timer-copy">
+                    <span id="timerState">PRONTO PARA COMEÇAR?</span>
+                    <strong id="timerDisplay">00:00:00</strong>
+                    <small id="timerHint">Registre sua entrada para iniciar.</small>
+                </div>
+                <div class="planned-info">
+                    <div class="planned-info-labels">
+                        <span>Horário previsto</span>
+                        <span id="plannedDuration">8h00 previstas</span>
+                    </div>
+                    <strong id="plannedShift">09:00 – 17:30</strong>
+                </div>
+            </div>
+            <button class="timer-btn" id="timerBtn"><i class="fa-solid fa-play"></i><span>Entrada</span></button>
+        </div>
+
+        <div class="today-records" id="todayRecords"><p class="empty">Nenhum ponto registrado neste dia.</p></div>
+    </section>
+
+    <!-- CALENDÁRIO -->
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <span class="eyebrow">AGENDA</span>
+                <h2 id="monthTitle">Dezembro 2026</h2>
+            </div>
+            <div class="month-controls">
+                <button id="prevMonth" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="nextMonth" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="calendar-grid weekdays">
+            <span>SEG</span><span>TER</span><span>QUA</span>
+            <span>QUI</span><span>SEX</span><span>SÁB</span><span>DOM</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">30</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">1</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">2</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">3</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">4</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">5</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho selected"><span class="day-number">6</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">7</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">8</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">9</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">10</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">11</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">12</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">13</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">14</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">15</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">16</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">17</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">18</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">19</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">20</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">21</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">22</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">23</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">24</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">25</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">26</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">27</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">28</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">29</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">30</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho"><span class="day-number">31</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">1</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">2</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">3</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">4</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">5</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">6</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">7</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">8</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">9</span><span class="day-description">Trabalho</span></button><button type="button" class="calendar-day type-trabalho other-month"><span class="day-number">10</span><span class="day-description">Trabalho</span></button></div>
+
+        <!-- LEGENDA COMPLETA -->
+        <div class="legend" id="calendarLegend"><span><i></i>Trabalho</span><span><i></i>F — Folga</span><span><i></i>FR — Feriado</span><span><i></i>L — Licença</span><span><i></i>B — Baixa</span><span><i></i>REC — Recuperação</span><span><i></i>FE — Férias</span><span><i></i>NL — Nojo</span><span><i></i>AHP — AHP</span><span><i></i>DE — Dias empresa</span><span><i></i>FJ — Falta justificada</span><span><i></i>FI — Falta injustificada</span></div>
+    </section>
+
+</section>
+
+<!-- PONTOS -->
+<section class="page" id="pointsPage">
+    <div class="page-heading">
+        <span class="eyebrow">HISTÓRICO</span>
+        <h1>Registros de pontos</h1>
+        <p>Consulte seus horários registrados por mês.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Histórico</h2>
+            <div class="month-picker-wrap">
+                <label for="pointsMonthPicker">Consultar mês</label>
+                <input type="month" class="month-picker" id="pointsMonthPicker">
+            </div>
+        </div>
+        <div class="record-list" id="pointsList"><div class="record-card"><div><strong>04/12/2026</strong><small>Entrada: 09:00 · Saída: 17:05</small></div><span class="record-hours">7h35</span></div><div class="record-card"><div><strong>03/12/2026</strong><small>Entrada: 08:07 · Saída: 18:12</small></div><span class="record-hours">9h35</span></div><div class="record-card"><div><strong>02/12/2026</strong><small>Entrada: 08:02 · Saída: 17:00</small></div><span class="record-hours">8h28</span></div></div>
+    </div>
+</section>
+
+<!-- AUSÊNCIAS -->
+<section class="page" id="absencePage">
+    <div class="page-heading">
+        <span class="eyebrow">PLANEJAMENTO</span>
+        <h1>Folgas e ausências</h1>
+        <p>Registre períodos ou repita determinados dias da semana.</p>
+    </div>
+
+    <div class="absence-actions" id="absenceActions"><button class="absence-action" type="button"><i class="fa-solid fa-mug-hot"></i><span>F — Folga</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-calendar-day"></i><span>FR — Feriado</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-file-medical"></i><span>L — Licença</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-notes-medical"></i><span>B — Baixa</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-heart-pulse"></i><span>REC — Recuperação</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-umbrella-beach"></i><span>FE — Férias</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-ribbon"></i><span>NL — Nojo</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-user-clock"></i><span>AHP — AHP</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-building"></i><span>DE — Dias empresa</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-file-circle-check"></i><span>FJ — Falta justificada</span><i class="fa-solid fa-plus"></i></button><button class="absence-action" type="button"><i class="fa-solid fa-circle-exclamation"></i><span>FI — Falta injustificada</span><i class="fa-solid fa-plus"></i></button></div>
+
+    <button class="recurring-action" id="openRecurring">
+        <i class="fa-solid fa-repeat"></i>
+        <span>
+            <strong>Repetir dias da semana</strong>
+            <small>Ex.: todos os sábados e domingos ou todas as terças-feiras</small>
+        </span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="panel">
+        <div class="panel-heading absence-panel-heading">
+            <h2>Períodos registrados</h2>
+            <div class="absence-filter">
+                <label for="absenceFilter">Filtrar</label>
+                <select id="absenceFilter" class="month-picker"><option value="all">Todos os tipos</option><option value="F">F — Folga</option><option value="FR">FR — Feriado</option><option value="L">L — Licença</option><option value="B">B — Baixa</option><option value="REC">REC — Recuperação</option><option value="FE">FE — Férias</option><option value="NL">NL — Nojo</option><option value="AHP">AHP — AHP</option><option value="DE">DE — Dias empresa</option><option value="FJ">FJ — Falta justificada</option><option value="FI">FI — Falta injustificada</option></select>
+            </div>
+        </div>
+        <div class="record-list" id="absenceList"><p class="empty">Nenhuma ausência cadastrada.</p></div>
+    </div>
+</section>
+
+<!-- RESUMO -->
+<section class="page" id="summaryPage">
+    <div class="page-heading">
+        <span class="eyebrow">ACOMPANHAMENTO</span>
+        <h1>Resumo e saldo</h1>
+        <p>Uma visão geral da sua jornada.</p>
+    </div>
+
+    <div class="panel summary-month-panel">
+        <div class="month-picker-wrap">
+            <label for="summaryMonthPicker">Consultar mês</label>
+            <input type="month" class="month-picker" id="summaryMonthPicker">
+        </div>
+    </div>
+
+    <div class="summary-grid">
+        <article class="summary-card"><span>Horas previstas</span><strong id="reportPlanned">248h00</strong></article>
+        <article class="summary-card"><span>Horas registradas</span><strong id="reportWorked">25h38</strong></article>
+        <article class="summary-card"><span>Saldo acumulado</span><strong id="reportBalance" class="negative">−222h22</strong></article>
+    </div>
+
+    <div class="panel report-panel">
+        <h2 id="summaryMonthLabel">Relatório mensal · Dezembro 2026</h2>
+        <p id="summaryMonthDescription">Histórico de Dezembro de 2026, com 248h00 previstas, 25h38 registadas e saldo de −222h22.</p>
+        <button class="primary-btn" id="exportBtn">
+            <i class="fa-regular fa-file-pdf"></i> Exportar relatório
+        </button>
+    </div>
+
+    <div class="panel report-detail-panel">
+        <div class="section-heading">
+            <h2>Histórico diário de ponto</h2>
+        </div>
+        <div class="report-table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Tipo</th>
+                        <th>Entrada</th>
+                        <th>Saída</th>
+                        <th class="numeric">Previstas</th>
+                        <th class="numeric">Registadas</th>
+                        <th class="numeric">Saldo</th>
+                    </tr>
+                </thead>
+                <tbody id="reportHistoryBody"><tr><td>01/12/2026<div class="day-name">terça-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>02/12/2026<div class="day-name">quarta-feira</div></td><td>Trabalho</td><td>08:02</td><td>17:00</td><td class="numeric">8h00</td><td class="numeric">8h28</td><td class="numeric report-balance positive">0h28</td></tr><tr><td>03/12/2026<div class="day-name">quinta-feira</div></td><td>Trabalho</td><td>08:07</td><td>18:12</td><td class="numeric">8h00</td><td class="numeric">9h35</td><td class="numeric report-balance positive">1h35</td></tr><tr><td>04/12/2026<div class="day-name">sexta-feira</div></td><td>Trabalho</td><td>09:00</td><td>17:05</td><td class="numeric">8h00</td><td class="numeric">7h35</td><td class="numeric report-balance negative">−0h25</td></tr><tr><td>05/12/2026<div class="day-name">sábado</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>06/12/2026<div class="day-name">domingo</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>07/12/2026<div class="day-name">segunda-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>08/12/2026<div class="day-name">terça-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>09/12/2026<div class="day-name">quarta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>10/12/2026<div class="day-name">quinta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>11/12/2026<div class="day-name">sexta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>12/12/2026<div class="day-name">sábado</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>13/12/2026<div class="day-name">domingo</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>14/12/2026<div class="day-name">segunda-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>15/12/2026<div class="day-name">terça-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>16/12/2026<div class="day-name">quarta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>17/12/2026<div class="day-name">quinta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>18/12/2026<div class="day-name">sexta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>19/12/2026<div class="day-name">sábado</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>20/12/2026<div class="day-name">domingo</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>21/12/2026<div class="day-name">segunda-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>22/12/2026<div class="day-name">terça-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>23/12/2026<div class="day-name">quarta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>24/12/2026<div class="day-name">quinta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>25/12/2026<div class="day-name">sexta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>26/12/2026<div class="day-name">sábado</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>27/12/2026<div class="day-name">domingo</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>28/12/2026<div class="day-name">segunda-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>29/12/2026<div class="day-name">terça-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>30/12/2026<div class="day-name">quarta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr><tr><td>31/12/2026<div class="day-name">quinta-feira</div></td><td>Trabalho</td><td class="pending">—</td><td class="pending">—</td><td class="numeric">8h00</td><td class="numeric">0h00</td><td class="numeric report-balance negative">−8h00</td></tr></tbody>
+            </table>
+        </div>
+        <p class="report-footnote" id="reportFootnote">O saldo diário corresponde às horas registadas menos as horas previstas. Registos ainda em andamento não entram no total de horas registadas nem no saldo diário. Dias sem jornada prevista aparecem com traço (—).</p>
+    </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-item active" data-page="homePage"><i class="fa-regular fa-calendar-days"></i><span>Início</span></button>
+    <button class="nav-item" data-page="pointsPage"><i class="fa-regular fa-clock"></i><span>Pontos</span></button>
+    <button class="nav-item" data-page="absencePage"><i class="fa-solid fa-umbrella-beach"></i><span>Ausências</span></button>
+    <button class="nav-item" data-page="summaryPage"><i class="fa-solid fa-chart-simple"></i><span>Resumo</span></button>
+</nav>
+</div>
+
+<button class="floating-punch" id="floatingPunch" aria-label="Registrar entrada"><i class="fa-solid fa-play"></i></button>
+
+<!-- MODAL EDITAR DIA -->
+<div class="modal-backdrop" id="modalBackdrop">
+    <form class="modal" id="dayForm">
+        <div class="modal-heading">
+            <div><span class="eyebrow">PERSONALIZAR DIA</span><h2 id="modalTitle">Editar dia</h2></div>
+            <button type="button" class="icon-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <input type="hidden" id="formDate">
+
+        <label>Tipo de dia
+            <select id="dayType"><option value="Trabalho">Trabalho</option><option value="F">F — Folga</option><option value="FR">FR — Feriado</option><option value="L">L — Licença</option><option value="B">B — Baixa</option><option value="REC">REC — Recuperação</option><option value="FE">FE — Férias</option><option value="NL">NL — Nojo</option><option value="AHP">AHP — AHP</option><option value="DE">DE — Dias empresa</option><option value="FJ">FJ — Falta justificada</option><option value="FI">FI — Falta injustificada</option></select>
+        </label>
+
+        <div class="form-row">
+            <label>Entrada prevista<input type="time" id="plannedIn" value="09:00"></label>
+            <label>Saída prevista<input type="time" id="plannedOut" value="17:30"></label>
+        </div>
+
+        <label>Observações
+            <textarea id="dayNote" rows="3" placeholder="Adicione uma observação..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="cancelModal">Cancelar</button>
+            <button type="submit" class="primary-btn">Salvar alterações</button>
+        </div>
+    </form>
+</div>
+
+<!-- MODAL PERÍODO NORMAL -->
+<div class="modal-backdrop" id="periodBackdrop">
+    <div class="modal">
+        <div class="modal-heading">
+            <div><span class="eyebrow">NOVA AUSÊNCIA</span><h2 id="periodTitle">Selecionar período</h2></div>
+            <button type="button" class="icon-btn" id="closePeriod"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <p class="period-intro">Clique no primeiro dia para definir o início e depois no segundo dia para definir o fim do período.</p>
+
+        <div class="period-selection">
+            <div class="period-date"><span>INÍCIO</span><strong id="periodStartLabel">Não selecionado</strong></div>
+            <div class="period-date"><span>FIM</span><strong id="periodEndLabel">Não selecionado</strong></div>
+        </div>
+
+        <div class="period-calendar-head">
+            <button type="button" id="periodPrev"><i class="fa-solid fa-chevron-left"></i></button>
+            <strong id="periodMonthTitle"></strong>
+            <button type="button" id="periodNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="period-grid" id="periodCalendar"></div>
+        <p class="period-hint" id="periodHint">Selecione a data inicial.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="resetPeriod">Reiniciar</button>
+            <button type="button" class="secondary-btn" id="cancelPeriod">Cancelar</button>
+            <button type="button" class="primary-btn" id="savePeriod" disabled="">Aplicar período</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RECORRÊNCIA -->
+<div class="modal-backdrop" id="recurringBackdrop">
+    <form class="modal" id="recurringForm">
+        <div class="modal-heading">
+            <div><span class="eyebrow">AUSÊNCIA RECORRENTE</span><h2>Repetir dias</h2></div>
+            <button type="button" class="icon-btn" id="closeRecurring"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <p class="period-intro">Escolha o tipo de ausência, o período e os dias da semana em que ela deve ser aplicada.</p>
+
+        <label>Tipo de ausência
+            <select id="recurringType"><option value="F">F — Folga</option><option value="FR">FR — Feriado</option><option value="L">L — Licença</option><option value="B">B — Baixa</option><option value="REC">REC — Recuperação</option><option value="FE">FE — Férias</option><option value="NL">NL — Nojo</option><option value="AHP">AHP — AHP</option><option value="DE">DE — Dias empresa</option><option value="FJ">FJ — Falta justificada</option><option value="FI">FI — Falta injustificada</option></select>
+        </label>
+
+        <div class="form-row">
+            <label>Data inicial<input type="date" id="recurringStart" required=""></label>
+            <label>Data final<input type="date" id="recurringEnd" required=""></label>
+        </div>
+
+        <label>Dias da semana</label>
+        <div class="quick-days">
+            <button type="button" id="weekendPreset">Fim de semana</button>
+            <button type="button" id="weekdaysPreset">Segunda a sexta</button>
+            <button type="button" id="clearWeekdays">Limpar seleção</button>
+        </div>
+
+        <div class="weekday-options" id="weekdayOptions">
+            <label class="weekday-option"><input type="checkbox" value="1"> Segunda</label>
+            <label class="weekday-option"><input type="checkbox" value="2"> Terça</label>
+            <label class="weekday-option"><input type="checkbox" value="3"> Quarta</label>
+            <label class="weekday-option"><input type="checkbox" value="4"> Quinta</label>
+            <label class="weekday-option"><input type="checkbox" value="5"> Sexta</label>
+            <label class="weekday-option"><input type="checkbox" value="6"> Sábado</label>
+            <label class="weekday-option"><input type="checkbox" value="0"> Domingo</label>
+        </div>
+
+        <p class="period-hint" id="recurringHint">Selecione um intervalo e pelo menos um dia da semana.</p>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="cancelRecurring">Cancelar</button>
+            <button type="submit" class="primary-btn">Aplicar recorrência</button>
+        </div>
+    </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   1. CONFIGURAÇÕES
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const meses = [
+    "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+    "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
+];
+
+const diasSemana = [
+    "domingo","segunda-feira","terça-feira","quarta-feira",
+    "quinta-feira","sexta-feira","sábado"
+];
+
+const tiposDia = [
+    {value:"Trabalho",label:"Trabalho",code:"T"},
+    {value:"F",label:"F — Folga",code:"F"},
+    {value:"FR",label:"FR — Feriado",code:"FR"},
+    {value:"L",label:"L — Licença",code:"L"},
+    {value:"B",label:"B — Baixa",code:"B"},
+    {value:"REC",label:"REC — Recuperação",code:"REC"},
+    {value:"FE",label:"FE — Férias",code:"FE"},
+    {value:"NL",label:"NL — Nojo",code:"NL"},
+    {value:"AHP",label:"AHP — AHP",code:"AHP"},
+    {value:"DE",label:"DE — Dias empresa",code:"DE"},
+    {value:"FJ",label:"FJ — Falta justificada",code:"FJ"},
+    {value:"FI",label:"FI — Falta injustificada",code:"FI"}
+];
+
+const tipoInfo = Object.fromEntries(tiposDia.map(t=>[t.value,t]));
+
+const coresTipo = {
+    Trabalho:"type-trabalho",F:"type-folga",FR:"type-feriado",
+    L:"type-licenca",B:"type-baixa",REC:"type-recuperacao",
+    FE:"type-ferias",NL:"type-nojo",AHP:"type-ahp",
+    DE:"type-empresa",FJ:"type-fj",FI:"type-fi"
+};
+
+const STORAGE_KEY = "calendarioDemo";
+
+let currentMonth = new Date();
+currentMonth = new Date(currentMonth.getFullYear(),currentMonth.getMonth(),1);
+
+let selectedDate = new Date();
+selectedDate.setHours(0,0,0,0);
+let lastCalendarClick = null;
+
+let pointsMonth = new Date(currentMonth);
+let summaryMonth = new Date(currentMonth);
+let viewingAbsencePeriod = false;
+let periodType = null;
+let periodStart = null;
+let periodEnd = null;
+let periodMonth = new Date(currentMonth);
+let days = {};
+
+try{
+    days = JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+}catch{
+    days = {};
+}
+
+// Atualiza o antigo horário padrão sem alterar jornadas personalizadas.
+let migratedDefaultSchedule = false;
+Object.values(days).forEach(data=>{
+    if(data && data.plannedIn === "08:00" && data.plannedOut === "17:00"){
+        data.plannedIn = "09:00";
+        data.plannedOut = "17:30";
+        migratedDefaultSchedule = true;
+    }
+    if(data && data.breakMinutes === 60){
+        data.breakMinutes = 30;
+        migratedDefaultSchedule = true;
+    }
+});
+if(migratedDefaultSchedule){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(days));
+}
+
+/* =========================================================
+   2. FUNÇÕES AUXILIARES
+========================================================= */
+
+function dateKey(date){
+    const y=date.getFullYear();
+    const m=String(date.getMonth()+1).padStart(2,"0");
+    const d=String(date.getDate()).padStart(2,"0");
+    return `${y}-${m}-${d}`;
+}
+
+function parseKey(key){
+    const [y,m,d]=key.split("-").map(Number);
+    return new Date(y,m-1,d);
+}
+
+function addDays(date,amount){
+    const result=new Date(date);
+    result.setDate(result.getDate()+amount);
+    return result;
+}
+
+function getDay(date){
+    return days[dateKey(date)]||createDefaultDay();
+}
+
+function createDefaultDay(type="Trabalho"){
+    return {
+        type,
+        plannedIn:"09:00",
+        plannedOut:"17:30",
+        breakMinutes:30,
+        note:"",
+        punchIn:null,
+        punchOut:null
+    };
+}
+
+function saveData(){
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(days));
+}
+
+function formatDate(date){
+    return date.toLocaleDateString("pt-BR");
+}
+
+function formatDateLong(date){
+    return date.toLocaleDateString("pt-BR",{
+        day:"2-digit",month:"long",year:"numeric"
+    });
+}
+
+function formatHours(minutes){
+    const sign=minutes<0?"−":"";
+    minutes=Math.abs(minutes);
+    const hours=Math.floor(minutes/60);
+    const mins=minutes%60;
+    return `${sign}${hours}h${String(mins).padStart(2,"0")}`;
+}
+
+function minutesBetween(start,end){
+    if(!start||!end)return 0;
+    const [h1,m1]=start.split(":").map(Number);
+    const [h2,m2]=end.split(":").map(Number);
+    let result=(h2*60+m2)-(h1*60+m1);
+    if(result<0)result+=1440;
+    return result;
+}
+
+function workedMinutes(data){
+    if(!data.punchIn||!data.punchOut)return 0;
+    const elapsed=Math.floor((new Date(data.punchOut)-new Date(data.punchIn))/60000);
+    // O cronómetro corre continuamente; os 30 minutos de almoço são descontados no cálculo.
+    return Math.max(0,elapsed-Number(data.breakMinutes??30));
+}
+
+function plannedMinutes(data){
+    if(data.type!=="Trabalho")return 0;
+    return Math.max(0,
+        minutesBetween(data.plannedIn,data.plannedOut)
+        -Number(data.breakMinutes??30)
+    );
+}
+
+function displayType(type){
+    return tipoInfo[type]?.label||type;
+}
+
+function timeFromISO(value){
+    if(!value)return "—";
+    return new Date(value).toLocaleTimeString("pt-BR",{
+        hour:"2-digit",minute:"2-digit"
+    });
+}
+
+function showToast(message){
+    const toast=$("toast");
+    toast.textContent=message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timeout);
+    showToast.timeout=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+function monthValue(date){
+    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
+}
+
+function setMonthFromInput(value){
+    if(!value)return;
+    const [year,month]=value.split("-").map(Number);
+    pointsMonth=new Date(year,month-1,1);
+    renderPoints();
+}
+
+/* =========================================================
+   3. DADOS DE DEMONSTRAÇÃO
+========================================================= */
+
+function createDemoRecords(){
+    if(localStorage.getItem(STORAGE_KEY)!==null)return;
+
+    const today=new Date();
+    const year=today.getFullYear();
+    const month=today.getMonth();
+    const demoDays=[2,3,4,5,6,9,10,11,12,13,16,17,18,19,20];
+
+    demoDays.forEach((day,index)=>{
+        const date=new Date(year,month,day);
+
+        if(date.getMonth()!==month||date>=new Date(year,month,today.getDate()))return;
+        if(date.getDay()===0||date.getDay()===6)return;
+
+        const entryHour=8+(index%3===2?1:0);
+        const entryMinute=[2,7,0,4,1,5,0,3][index%8];
+        const exitHour=17+(index%4===1?1:0);
+        const exitMinute=[0,12,5,18,2,9,0,15][index%8];
+
+        const entry=new Date(year,month,day,entryHour,entryMinute);
+        const exit=new Date(year,month,day,exitHour,exitMinute);
+
+        const data=createDefaultDay();
+        data.punchIn=entry.toISOString();
+        data.punchOut=exit.toISOString();
+
+        days[dateKey(date)]=data;
+    });
+
+    saveData();
+}
+createDemoRecords();
+
+/* =========================================================
+   4. LEGENDA E CALENDÁRIO PRINCIPAL
+========================================================= */
+
+function renderLegend(){
+    const legend=$("calendarLegend");
+    legend.innerHTML="";
+
+    tiposDia.forEach(type=>{
+        const item=document.createElement("span");
+        const marker=document.createElement("i");
+        const sample=document.createElement("div");
+
+        sample.className=`calendar-day ${coresTipo[type.value]||""}`;
+        marker.style.background=getComputedStyle(sample).backgroundColor;
+
+        item.append(marker,document.createTextNode(type.label));
+        legend.appendChild(item);
+    });
+}
+
+function renderCalendar(){
+    $("monthTitle").textContent=
+        `${meses[currentMonth.getMonth()]} ${currentMonth.getFullYear()}`;
+
+    const first=new Date(currentMonth.getFullYear(),currentMonth.getMonth(),1);
+    const offset=(first.getDay()+6)%7;
+    const start=addDays(first,-offset);
+    const grid=$("calendarGrid");
+
+    grid.innerHTML="";
+
+    for(let i=0;i<42;i++){
+        const date=addDays(start,i);
+        const data=getDay(date);
+        const key=dateKey(date);
+        const current=date.getMonth()===currentMonth.getMonth();
+        const selected=key===dateKey(selectedDate);
+
+        const btn=document.createElement("button");
+        btn.type="button";
+        btn.className=`calendar-day ${coresTipo[data.type]||"type-trabalho"}`;
+
+        if(!current)btn.classList.add("other-month");
+        if(selected)btn.classList.add("selected");
+
+        const number=document.createElement("span");
+        number.className="day-number";
+        number.textContent=date.getDate();
+
+        const description=document.createElement("span");
+        description.className="day-description";
+        description.textContent=data.type==="Trabalho"
+            ?"Trabalho":(tipoInfo[data.type]?.code||data.type);
+
+        btn.append(number,description);
+
+        btn.addEventListener("click",()=>{
+            const now=Date.now();
+            const isDoubleClick=lastCalendarClick
+                && lastCalendarClick.key===key
+                && now-lastCalendarClick.time<450;
+
+            selectedDate=new Date(date);
+            selectedDate.setHours(0,0,0,0);
+
+            if(!current){
+                currentMonth=new Date(date.getFullYear(),date.getMonth(),1);
+            }
+
+            if(isDoubleClick){
+                lastCalendarClick=null;
+                renderAll();
+                openModal(selectedDate);
+                return;
+            }
+
+            lastCalendarClick={key,time:now};
+            renderAll();
+        });
+
+        grid.appendChild(btn);
+    }
+
+    $("todayLabel").textContent=formatDate(new Date());
+}
+
+/* =========================================================
+   5. REGISTROS DO DIA E HORAS PREVISTAS
+========================================================= */
+
+function renderSelectedDay(){
+    const data=getDay(selectedDate);
+
+    $("selectedDateTitle").textContent=
+        `${diasSemana[selectedDate.getDay()]}, ${formatDate(selectedDate)}`;
+
+    $("dayStatus").textContent=displayType(data.type);
+
+    $("plannedShift").textContent=data.type==="Trabalho"
+        ?`${data.plannedIn||"—"} – ${data.plannedOut||"—"}`
+        :displayType(data.type);
+
+    $("plannedDuration").textContent=data.type==="Trabalho"
+        ?`${formatHours(plannedMinutes(data))} previstas`
+        :"Sem jornada prevista";
+
+    const isToday=dateKey(selectedDate)===dateKey(new Date());
+    const isWorking=data.type==="Trabalho";
+    const isOpen=Boolean(data.punchIn&&!data.punchOut);
+    const completed=Boolean(data.punchOut);
+    const disabled=!isToday||!isWorking||completed;
+
+    $("timerBtn").disabled=disabled;
+    $("floatingPunch").disabled=disabled;
+
+    $("timerBtn").className="timer-btn"+(isOpen?" checkout":"");
+    $("floatingPunch").className="floating-punch"+(isOpen?" checkout":"");
+
+    const buttonIcon=isOpen
+        ?'<i class="fa-solid fa-stop"></i>'
+        :'<i class="fa-solid fa-play"></i>';
+
+    $("timerBtn").innerHTML=
+        `${buttonIcon}<span>${isOpen?"Saída":"Entrada"}</span>`;
+    $("floatingPunch").innerHTML=buttonIcon;
+
+    $("floatingPunch").setAttribute(
+        "aria-label",isOpen?"Registrar saída":"Registrar entrada"
+    );
+
+    $("timerState").textContent=isOpen
+        ?"JORNADA EM ANDAMENTO"
+        :completed?"JORNADA FINALIZADA":"PRONTO PARA COMEÇAR?";
+
+    $("timerHint").textContent=!isToday
+        ?"O check-in rápido fica disponível para hoje."
+        :!isWorking
+            ?"Este dia não está marcado como trabalho."
+            :isOpen
+                ?"Sua jornada está em andamento."
+                :completed
+                    ?"Os registros de hoje foram concluídos."
+                    :"Registre sua entrada para iniciar.";
+
+    updateTimer();
+    renderTodayRecords(data);
+}
+
+function renderTodayRecords(data){
+    const container=$("todayRecords");
+    container.innerHTML="";
+
+    if(!data.punchIn&&!data.punchOut){
+        const empty=document.createElement("p");
+        empty.className="empty";
+        empty.textContent="Nenhum ponto registrado neste dia.";
+        container.appendChild(empty);
+        return;
+    }
+
+    if(data.punchIn)addRecordLine(container,"Entrada",timeFromISO(data.punchIn));
+    if(data.punchOut)addRecordLine(container,"Saída",timeFromISO(data.punchOut));
+
+    if(data.punchIn&&data.punchOut){
+        addRecordLine(container,"Total trabalhado",formatHours(workedMinutes(data)));
+    }
+}
+
+function addRecordLine(container,title,value){
+    const line=document.createElement("div");
+    line.className="record-line";
+
+    const strong=document.createElement("strong");
+    strong.textContent=title;
+
+    const span=document.createElement("span");
+    span.textContent=value;
+
+    line.append(strong,span);
+    container.appendChild(line);
+}
+
+/* =========================================================
+   6. CRONÔMETRO E PONTO
+========================================================= */
+
+function updateTimer(){
+    const data=getDay(selectedDate);
+
+    if(!data.punchIn||data.punchOut){
+        $("timerDisplay").textContent="00:00:00";
+        return;
+    }
+
+    const seconds=Math.max(0,Math.floor(
+        (Date.now()-new Date(data.punchIn).getTime())/1000
+    ));
+
+    const hours=String(Math.floor(seconds/3600)).padStart(2,"0");
+    const minutes=String(Math.floor((seconds%3600)/60)).padStart(2,"0");
+    const secs=String(seconds%60).padStart(2,"0");
+
+    $("timerDisplay").textContent=`${hours}:${minutes}:${secs}`;
+}
+
+function registerPunch(){
+    const today=new Date();
+    const key=dateKey(today);
+    const data=getDay(today);
+
+    if(data.type!=="Trabalho"){
+        showToast("Este dia não está marcado como trabalho.");
+        return;
+    }
+
+    if(data.punchOut){
+        showToast("Os registros deste dia já foram concluídos.");
+        return;
+    }
+
+    if(!data.punchIn){
+        data.punchIn=new Date().toISOString();
+        showToast("Entrada registrada com sucesso!");
+    }else{
+        data.punchOut=new Date().toISOString();
+        showToast("Saída registrada com sucesso!");
+    }
+
+    days[key]=data;
+    selectedDate=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+
+    saveData();
+    renderAll();
+}
+
+$("timerBtn").addEventListener("click",registerPunch);
+$("floatingPunch").addEventListener("click",registerPunch);
+
+/* =========================================================
+   7. RESUMO DE HORAS
+========================================================= */
+
+function renderStats(){
+    const year=summaryMonth.getFullYear();
+    const month=summaryMonth.getMonth();
+    const totalDays=new Date(year,month+1,0).getDate();
+
+    let planned=0;
+    let worked=0;
+    const rows=[];
+
+    for(let day=1;day<=totalDays;day++){
+        const date=new Date(year,month,day);
+        const data=getDay(date);
+        const isWorkday=data.type==="Trabalho";
+        const plannedDay=isWorkday?plannedMinutes(data):0;
+        const workedDay=isWorkday?workedMinutes(data):0;
+        const isOpen=Boolean(data.punchIn&&!data.punchOut);
+        const hasPunch=Boolean(data.punchIn||data.punchOut);
+        const dailyBalance=isWorkday&&!isOpen?workedDay-plannedDay:null;
+
+        planned+=plannedDay;
+        worked+=workedDay;
+
+        rows.push({date,data,isWorkday,plannedDay,workedDay,dailyBalance,isOpen,hasPunch});
+    }
+
+    const balance=worked-planned;
+
+    $("reportPlanned").textContent=formatHours(planned);
+    $("reportWorked").textContent=formatHours(worked);
+    $("reportBalance").textContent=formatHours(balance);
+    $("reportBalance").className=balance>=0?"positive":"negative";
+
+    $("summaryMonthPicker").value=monthValue(summaryMonth);
+    $("summaryMonthLabel").textContent=
+        `Relatório mensal · ${meses[month]} ${year}`;
+    $("summaryMonthDescription").textContent=
+        `Histórico de ${meses[month]} de ${year}, com ${formatHours(planned)} previstas, ${formatHours(worked)} registadas e saldo de ${formatHours(balance)}.`;
+
+    renderReportHistory(rows);
+}
+
+function renderReportHistory(rows){
+    const body=$("reportHistoryBody");
+    body.innerHTML="";
+
+    rows.forEach(row=>{
+        const {date,data,isWorkday,plannedDay,workedDay,dailyBalance,isOpen,hasPunch}=row;
+        const tr=document.createElement("tr");
+
+        if(!isWorkday)tr.classList.add("absence-row");
+
+        const dateCell=document.createElement("td");
+        dateCell.innerHTML=`${formatDate(date)}<div class="day-name">${diasSemana[date.getDay()]}</div>`;
+
+        const typeCell=document.createElement("td");
+        typeCell.textContent=displayType(data.type);
+
+        const entryCell=document.createElement("td");
+        entryCell.textContent=timeFromISO(data.punchIn);
+        if(!data.punchIn)entryCell.className="pending";
+
+        const exitCell=document.createElement("td");
+        exitCell.textContent=data.punchOut?timeFromISO(data.punchOut):(isOpen?"Em andamento":"—");
+        if(!data.punchOut)exitCell.className="pending";
+
+        const plannedCell=document.createElement("td");
+        plannedCell.className="numeric";
+        plannedCell.textContent=isWorkday?formatHours(plannedDay):"—";
+
+        const workedCell=document.createElement("td");
+        workedCell.className="numeric";
+        workedCell.textContent=isOpen?"Em andamento":(isWorkday?formatHours(workedDay):(hasPunch?formatHours(workedDay):"—"));
+        if(isOpen)workedCell.classList.add("pending");
+
+        const balanceCell=document.createElement("td");
+        balanceCell.className="numeric report-balance";
+        if(dailyBalance===null){
+            balanceCell.textContent="—";
+            balanceCell.classList.add("pending");
+        }else{
+            balanceCell.textContent=formatHours(dailyBalance);
+            balanceCell.classList.add(dailyBalance>=0?"positive":"negative");
+        }
+
+        tr.append(dateCell,typeCell,entryCell,exitCell,plannedCell,workedCell,balanceCell);
+        body.appendChild(tr);
+    });
+
+    $("reportFootnote").textContent=
+        "O saldo diário corresponde às horas registadas menos as horas previstas. Registos ainda em andamento não entram no total de horas registadas nem no saldo diário. Dias sem jornada prevista aparecem com traço (—).";
+}
+
+/* =========================================================
+   8. HISTÓRICO DE PONTOS COM SELETOR DE MÊS
+========================================================= */
+
+function renderPoints(){
+    $("pointsMonthPicker").value=monthValue(pointsMonth);
+
+    const list=$("pointsList");
+    list.innerHTML="";
+
+    const records=Object.keys(days)
+        .sort()
+        .filter(key=>{
+            const date=parseKey(key);
+            const data=days[key];
+
+            return date.getMonth()===pointsMonth.getMonth()
+                &&date.getFullYear()===pointsMonth.getFullYear()
+                &&(data.punchIn||data.punchOut);
+        })
+        .reverse();
+
+    records.forEach(key=>{
+        const date=parseKey(key);
+        const data=days[key];
+
+        const card=document.createElement("div");
+        card.className="record-card";
+
+        const details=document.createElement("div");
+        const title=document.createElement("strong");
+        title.textContent=formatDate(date);
+
+        const subtitle=document.createElement("small");
+        subtitle.textContent=
+            `Entrada: ${timeFromISO(data.punchIn)} · Saída: ${data.punchOut?timeFromISO(data.punchOut):"Pendente"}`;
+
+        details.append(title,subtitle);
+
+        const hours=document.createElement("span");
+        hours.className="record-hours";
+        hours.textContent=data.punchOut
+            ?formatHours(workedMinutes(data))
+            :"Em andamento";
+
+        card.append(details,hours);
+
+        card.addEventListener("click",()=>{
+            selectedDate=new Date(date);
+            currentMonth=new Date(date.getFullYear(),date.getMonth(),1);
+            showPage("homePage");
+            renderAll();
+        });
+
+        list.appendChild(card);
+    });
+
+    if(!list.children.length){
+        const empty=document.createElement("p");
+        empty.className="empty";
+        empty.textContent="Nenhum registro neste mês.";
+        list.appendChild(empty);
+    }
+}
+
+$("pointsMonthPicker").addEventListener("change",event=>{
+    setMonthFromInput(event.target.value);
+});
+
+$("summaryMonthPicker").addEventListener("change",event=>{
+    if(!event.target.value)return;
+    const [year,month]=event.target.value.split("-").map(Number);
+    summaryMonth=new Date(year,month-1,1);
+    renderStats();
+});
+
+/* =========================================================
+   9. AUSÊNCIAS — BOTÕES DE TIPOS
+========================================================= */
+
+const absenceButtons=[
+    {type:"F",icon:"fa-mug-hot"},
+    {type:"FR",icon:"fa-calendar-day"},
+    {type:"L",icon:"fa-file-medical"},
+    {type:"B",icon:"fa-notes-medical"},
+    {type:"REC",icon:"fa-heart-pulse"},
+    {type:"FE",icon:"fa-umbrella-beach"},
+    {type:"NL",icon:"fa-ribbon"},
+    {type:"AHP",icon:"fa-user-clock"},
+    {type:"DE",icon:"fa-building"},
+    {type:"FJ",icon:"fa-file-circle-check"},
+    {type:"FI",icon:"fa-circle-exclamation"}
+];
+
+function populateAbsenceFilter(){
+    const select=$("absenceFilter");
+    select.innerHTML='<option value="all">Todos os tipos</option>';
+
+    tiposDia.filter(type=>type.value!=="Trabalho").forEach(type=>{
+        const option=document.createElement("option");
+        option.value=type.value;
+        option.textContent=type.label;
+        select.appendChild(option);
+    });
+}
+
+$("absenceFilter").addEventListener("change",renderAbsences);
+
+function renderAbsenceActions(){
+    const container=$("absenceActions");
+    container.innerHTML="";
+
+    absenceButtons.forEach(item=>{
+        const info=tipoInfo[item.type];
+        const button=document.createElement("button");
+
+        button.className="absence-action";
+        button.type="button";
+
+        const icon=document.createElement("i");
+        icon.className=`fa-solid ${item.icon}`;
+
+        const label=document.createElement("span");
+        label.textContent=info.label;
+
+        const plus=document.createElement("i");
+        plus.className="fa-solid fa-plus";
+
+        button.append(icon,label,plus);
+        button.addEventListener("click",()=>openPeriodModal(item.type));
+
+        container.appendChild(button);
+    });
+}
+
+/* Agrupa dias consecutivos do mesmo tipo para mostrar períodos */
+function getAbsenceGroups(){
+    const keys=Object.keys(days)
+        .filter(key=>days[key].type!=="Trabalho")
+        .sort();
+
+    const groups=[];
+
+    keys.forEach(key=>{
+        const type=days[key].type;
+        const date=parseKey(key);
+        const last=groups[groups.length-1];
+
+        if(last&&last.type===type&&
+           dateKey(addDays(parseKey(last.end),1))===key){
+            last.end=key;
+            last.count++;
+        }else{
+            groups.push({type,start:key,end:key,count:1});
+        }
+    });
+
+    return groups;
+}
+
+function renderAbsences(){
+    const list=$("absenceList");
+    list.innerHTML="";
+
+    const selectedType=$("absenceFilter").value;
+    const groups=getAbsenceGroups()
+        .filter(group=>selectedType==="all"||group.type===selectedType)
+        .reverse();
+
+    groups.forEach(group=>{
+        const card=document.createElement("div");
+        card.className="record-card";
+
+        const details=document.createElement("div");
+        const title=document.createElement("strong");
+        title.textContent=displayType(group.type);
+
+        const subtitle=document.createElement("small");
+        subtitle.textContent=group.start===group.end
+            ?`${formatDate(parseKey(group.start))} · 1 dia`
+            :`${formatDate(parseKey(group.start))} até ${formatDate(parseKey(group.end))} · ${group.count} dias`;
+
+        details.append(title,subtitle);
+
+        const action=document.createElement("span");
+        action.className="record-hours";
+        action.textContent="Ver período";
+
+        card.append(details,action);
+
+        card.addEventListener("click",()=>{
+            const date=parseKey(group.start);
+            selectedDate=date;
+            currentMonth=new Date(date.getFullYear(),date.getMonth(),1);
+            viewingAbsencePeriod=true;
+            $("viewingPeriodLabel").textContent=
+                `${displayType(group.type)} · ${formatDate(parseKey(group.start))}`+
+                (group.start!==group.end
+                    ?` até ${formatDate(parseKey(group.end))}`:"");
+            $("homeBackBar").classList.add("visible");
+            showPage("homePage");
+            renderAll();
+        });
+
+        list.appendChild(card);
+    });
+
+    if(!list.children.length){
+        const empty=document.createElement("p");
+        empty.className="empty";
+        empty.textContent=$("absenceFilter").value==="all"
+            ?"Nenhuma ausência cadastrada."
+            :"Nenhum período encontrado para este tipo.";
+        list.appendChild(empty);
+    }
+}
+
+/* =========================================================
+   10. MODAL DE EDIÇÃO DO DIA
+========================================================= */
+
+function populateDayTypes(){
+    const select=$("dayType");
+    select.innerHTML="";
+
+    tiposDia.forEach(type=>{
+        const option=document.createElement("option");
+        option.value=type.value;
+        option.textContent=type.label;
+        select.appendChild(option);
+    });
+}
+
+function openModal(date=selectedDate){
+    const data=getDay(date);
+
+    $("formDate").value=dateKey(date);
+    $("modalTitle").textContent=formatDate(date);
+    $("dayType").value=data.type;
+    $("plannedIn").value=data.plannedIn||"09:00";
+    $("plannedOut").value=data.plannedOut||"17:30";
+    $("dayNote").value=data.note||"";
+
+    $("modalBackdrop").classList.add("open");
+}
+
+function closeModal(){
+    $("modalBackdrop").classList.remove("open");
+}
+
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && $("modalBackdrop").classList.contains("open")){
+        closeModal();
+    }
+});
+
+$("closeModal").addEventListener("click",closeModal);
+$("cancelModal").addEventListener("click",closeModal);
+
+$("modalBackdrop").addEventListener("click",event=>{
+    if(event.target===$("modalBackdrop"))closeModal();
+});
+
+$("dayForm").addEventListener("submit",event=>{
+    event.preventDefault();
+
+    const key=$("formDate").value;
+    const oldData=days[key]||createDefaultDay();
+    const newType=$("dayType").value;
+
+    days[key]={
+        ...oldData,
+        type:newType,
+        plannedIn:$("plannedIn").value,
+        plannedOut:$("plannedOut").value,
+        note:$("dayNote").value
+    };
+
+    if(newType!=="Trabalho"){
+        days[key].punchIn=null;
+        days[key].punchOut=null;
+    }
+
+    saveData();
+    closeModal();
+    renderAll();
+    showToast("Dia atualizado com sucesso!");
+});
+
+/* =========================================================
+   11. SELEÇÃO DE PERÍODO NORMAL
+========================================================= */
+
+function openPeriodModal(type){
+    periodType=type;
+    periodStart=null;
+    periodEnd=null;
+    periodMonth=new Date(currentMonth);
+
+    $("periodTitle").textContent=displayType(type);
+    $("periodBackdrop").classList.add("open");
+
+    renderPeriodCalendar();
+    updatePeriodLabels();
+}
+
+function closePeriodModal(){
+    $("periodBackdrop").classList.remove("open");
+    periodType=null;
+    periodStart=null;
+    periodEnd=null;
+}
+
+function updatePeriodLabels(){
+    $("periodStartLabel").textContent=periodStart
+        ?formatDate(parseKey(periodStart)):"Não selecionado";
+
+    $("periodEndLabel").textContent=periodEnd
+        ?formatDate(parseKey(periodEnd)):"Não selecionado";
+
+    $("savePeriod").disabled=!(periodStart&&periodEnd);
+
+    $("periodHint").textContent=!periodStart
+        ?"Selecione a data inicial."
+        :!periodEnd
+            ?"Agora selecione a data final."
+            :"Período selecionado. Confirme para aplicar aos dias.";
+}
+
+function renderPeriodCalendar(){
+    $("periodMonthTitle").textContent=
+        `${meses[periodMonth.getMonth()]} ${periodMonth.getFullYear()}`;
+
+    const grid=$("periodCalendar");
+    grid.innerHTML="";
+
+    ["SEG","TER","QUA","QUI","SEX","SÁB","DOM"].forEach(label=>{
+        const el=document.createElement("span");
+        el.className="period-weekday";
+        el.textContent=label;
+        grid.appendChild(el);
+    });
+
+    const first=new Date(periodMonth.getFullYear(),periodMonth.getMonth(),1);
+    const offset=(first.getDay()+6)%7;
+    const start=addDays(first,-offset);
+
+    for(let i=0;i<42;i++){
+        const date=addDays(start,i);
+        const key=dateKey(date);
+        const button=document.createElement("button");
+
+        button.type="button";
+        button.className="period-day";
+        button.textContent=date.getDate();
+
+        if(date.getMonth()!==periodMonth.getMonth())button.classList.add("muted");
+
+        if(periodStart&&key===periodStart)button.classList.add("start");
+        else if(periodEnd&&key===periodEnd)button.classList.add("end");
+        else if(periodStart&&periodEnd){
+            const min=periodStart<periodEnd?periodStart:periodEnd;
+            const max=periodStart>periodEnd?periodStart:periodEnd;
+            if(key>min&&key<max)button.classList.add("range");
+        }
+
+        button.addEventListener("click",()=>selectPeriodDate(key));
+        grid.appendChild(button);
+    }
+}
+
+function selectPeriodDate(key){
+    if(!periodStart||(periodStart&&periodEnd)){
+        periodStart=key;
+        periodEnd=null;
+    }else{
+        periodEnd=key;
+
+        if(periodEnd<periodStart){
+            const temp=periodStart;
+            periodStart=periodEnd;
+            periodEnd=temp;
+        }
+    }
+
+    updatePeriodLabels();
+    renderPeriodCalendar();
+}
+
+function resetPeriodSelection(){
+    periodStart=null;
+    periodEnd=null;
+    updatePeriodLabels();
+    renderPeriodCalendar();
+}
+
+function applyPeriod(){
+    if(!periodStart||!periodEnd)return;
+
+    const label=displayType(periodType);
+    const start=parseKey(periodStart);
+    const end=parseKey(periodEnd);
+    let current=new Date(start);
+
+    while(current<=end){
+        const key=dateKey(current);
+        const oldData=days[key]||createDefaultDay();
+
+        days[key]={
+            ...oldData,
+            type:periodType,
+            punchIn:null,
+            punchOut:null
+        };
+
+        current=addDays(current,1);
+    }
+
+    saveData();
+
+    selectedDate=new Date(start);
+    currentMonth=new Date(start.getFullYear(),start.getMonth(),1);
+
+    closePeriodModal();
+    renderAll();
+    showToast(`${label} aplicado ao período.`);
+}
+
+$("closePeriod").addEventListener("click",closePeriodModal);
+$("cancelPeriod").addEventListener("click",closePeriodModal);
+$("resetPeriod").addEventListener("click",resetPeriodSelection);
+$("savePeriod").addEventListener("click",applyPeriod);
+
+$("periodBackdrop").addEventListener("click",event=>{
+    if(event.target===$("periodBackdrop"))closePeriodModal();
+});
+
+$("periodPrev").addEventListener("click",()=>{
+    periodMonth.setMonth(periodMonth.getMonth()-1);
+    renderPeriodCalendar();
+});
+
+$("periodNext").addEventListener("click",()=>{
+    periodMonth.setMonth(periodMonth.getMonth()+1);
+    renderPeriodCalendar();
+});
+
+/* =========================================================
+   12. RECORRÊNCIA POR DIAS DA SEMANA
+========================================================= */
+
+function populateRecurringTypes(){
+    const select=$("recurringType");
+    select.innerHTML="";
+
+    tiposDia.filter(type=>type.value!=="Trabalho").forEach(type=>{
+        const option=document.createElement("option");
+        option.value=type.value;
+        option.textContent=type.label;
+        select.appendChild(option);
+    });
+
+    select.value="F";
+}
+
+function openRecurringModal(){
+    const today=new Date();
+    const end=new Date(today.getFullYear(),today.getMonth()+2,today.getDate());
+
+    $("recurringStart").value=dateKey(today);
+    $("recurringEnd").value=dateKey(end);
+    $("recurringType").value="F";
+
+    document.querySelectorAll("#weekdayOptions input").forEach(input=>{
+        input.checked=false;
+    });
+
+    $("recurringBackdrop").classList.add("open");
+}
+
+function closeRecurringModal(){
+    $("recurringBackdrop").classList.remove("open");
+}
+
+function setWeekdays(values){
+    document.querySelectorAll("#weekdayOptions input").forEach(input=>{
+        input.checked=values.includes(Number(input.value));
+    });
+}
+
+$("weekendPreset").addEventListener("click",()=>setWeekdays([6,0]));
+$("weekdaysPreset").addEventListener("click",()=>setWeekdays([1,2,3,4,5]));
+$("clearWeekdays").addEventListener("click",()=>setWeekdays([]));
+
+$("openRecurring").addEventListener("click",openRecurringModal);
+$("closeRecurring").addEventListener("click",closeRecurringModal);
+$("cancelRecurring").addEventListener("click",closeRecurringModal);
+
+$("recurringBackdrop").addEventListener("click",event=>{
+    if(event.target===$("recurringBackdrop"))closeRecurringModal();
+});
+
+$("recurringForm").addEventListener("submit",event=>{
+    event.preventDefault();
+
+    const type=$("recurringType").value;
+    const startValue=$("recurringStart").value;
+    const endValue=$("recurringEnd").value;
+
+    const selectedWeekdays=[...document.querySelectorAll("#weekdayOptions input:checked")]
+        .map(input=>Number(input.value));
+
+    if(!startValue||!endValue){
+        showToast("Informe as datas inicial e final.");
+        return;
+    }
+
+    if(endValue<startValue){
+        showToast("A data final deve ser posterior à inicial.");
+        return;
+    }
+
+    if(!selectedWeekdays.length){
+        showToast("Selecione pelo menos um dia da semana.");
+        return;
+    }
+
+    const start=parseKey(startValue);
+    const end=parseKey(endValue);
+    let current=new Date(start);
+    let count=0;
+
+    while(current<=end){
+        if(selectedWeekdays.includes(current.getDay())){
+            const key=dateKey(current);
+            const oldData=days[key]||createDefaultDay();
+
+            days[key]={
+                ...oldData,
+                type,
+                punchIn:null,
+                punchOut:null
+            };
+
+            count++;
+        }
+
+        current=addDays(current,1);
+    }
+
+    if(!count){
+        showToast("Não foram encontrados dias para aplicar.");
+        return;
+    }
+
+    const label=displayType(type);
+
+    saveData();
+    closeRecurringModal();
+    renderAll();
+
+    showToast(`${label} aplicado em ${count} dia(s).`);
+});
+
+/* =========================================================
+   13. NAVEGAÇÃO
+========================================================= */
+
+$("backToAbsences").addEventListener("click",()=>{
+    viewingAbsencePeriod=false;
+    $("homeBackBar").classList.remove("visible");
+    showPage("absencePage");
+});
+
+function showPage(pageId){
+    if(pageId!=="homePage"&&viewingAbsencePeriod){
+        viewingAbsencePeriod=false;
+        $("homeBackBar").classList.remove("visible");
+    }
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.toggle("active",page.id===pageId);
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button=>{
+        button.classList.toggle("active",button.dataset.page===pageId);
+    });
+
+    if(pageId==="pointsPage")renderPoints();
+}
+
+document.querySelectorAll(".nav-item").forEach(button=>{
+    button.addEventListener("click",()=>showPage(button.dataset.page));
+});
+
+/* =========================================================
+   14. NAVEGAÇÃO DO CALENDÁRIO
+========================================================= */
+
+$("prevMonth").addEventListener("click",()=>{
+    currentMonth.setMonth(currentMonth.getMonth()-1);
+    selectedDate=new Date(currentMonth.getFullYear(),currentMonth.getMonth(),1);
+    renderAll();
+});
+
+$("nextMonth").addEventListener("click",()=>{
+    currentMonth.setMonth(currentMonth.getMonth()+1);
+    selectedDate=new Date(currentMonth.getFullYear(),currentMonth.getMonth(),1);
+    renderAll();
+});
+
+/* =========================================================
+   15. EXPORTAÇÃO E CONFIGURAÇÕES
+========================================================= */
+
+$("exportBtn").addEventListener("click",()=>window.print());
+
+
+/* =========================================================
+   16. ATUALIZAÇÃO DO CRONÔMETRO
+========================================================= */
+
+setInterval(()=>{
+    if(dateKey(selectedDate)===dateKey(new Date()))updateTimer();
+},1000);
+
+/* =========================================================
+   17. RENDERIZAÇÃO INICIAL
+========================================================= */
+
+function renderAll(){
+    renderCalendar();
+    renderSelectedDay();
+    renderStats();
+    renderPoints();
+    renderAbsences();
+}
+
+populateDayTypes();
+populateRecurringTypes();
+populateAbsenceFilter();
+renderAbsenceActions();
+renderLegend();
+
+$("pointsMonthPicker").value=monthValue(pointsMonth);
+$("summaryMonthPicker").value=monthValue(summaryMonth);
+
+renderAll();
+</script>
+
+<script>globalThis.__codexVisualizationInitialGlobals={"statePersistence":"none","stateModelContext":"none","visualizationStyleVariables":{"--accent":"rgb(232, 243, 254)","--accent-foreground":"rgb(44, 103, 197)","--background":"rgb(252, 252, 252)","--border":"rgba(0, 0, 0, 0.1)","--border-strong":"rgba(0, 0, 0, 0.15)","--card":"color-mix(in oklab, rgb(13, 13, 13) 5%, transparent)","--card-foreground":"rgb(13, 13, 13)","--corner-shape":"round","--control-spacing":"12px","--cursor-interaction":"pointer","--destructive":"rgb(146, 59, 15)","--font-mono":"ui-monospace, SFMono-Regular, \"SF Mono\", menlo, consolas, \"Liberation Mono\", monospace","--font-sans":"-apple-system-body, ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif, \"Segoe UI Emoji\", \"Segoe UI Symbol\"","--font-size-base":"16px","--font-weight-normal":"400","--foreground":"rgb(13, 13, 13)","--input":"rgba(0, 0, 0, 0.15)","--muted":"color-mix(in srgb, rgb(13, 13, 13) 10%, transparent)","--muted-foreground":"rgb(143, 143, 143)","--popover":"rgb(255, 255, 255)","--popover-foreground":"rgb(13, 13, 13)","--primary":"rgb(44, 103, 197)","--primary-foreground":"rgb(255, 255, 255)","--radius":"8px","--radius-2xl":"16px","--radius-lg":"8px","--radius-md":"6px","--radius-sm":"4px","--ring":"rgb(1, 105, 204)","--secondary":"rgb(243, 243, 243)","--secondary-foreground":"rgb(13, 13, 13)","--blue":"rgb(2, 133, 255)","--orange":"rgb(251, 106, 34)","--green":"rgb(4, 184, 76)","--red":"rgb(250, 66, 62)","--purple":"rgb(146, 79, 247)","--yellow":"rgb(255, 195, 0)","--visualize-paint-gutter":"0px","--viz-series-1":"rgb(44, 103, 197)","--viz-series-2":"#f2893c","--viz-series-3":"#5ec978","--viz-series-4":"#ea77b0","--viz-series-5":"#9a7aeb","--viz-series-6":"#3db9b0"},"visualizationTheme":"light"};</script>
+<style id="codex-visualization-host-theme">
+:root {}
+</style>
+<script>
+(() => {
+  // Host colors are defaults; later authored styles can give the same names
+  // their own meaning (for example, --muted as a chart's label color).
+  const hostStyles = document.getElementById("codex-visualization-host-theme");
+  const hostStyle = hostStyles.sheet.cssRules[0].style;
+  // Typography, geometry and interaction cursors still follow the host.
+  const styleForProperty = (property) =>
+    /^--(?:font-|radius|corner-shape$|control-spacing$|cursor-interaction$|icon-size$|page-content-inline-inset$|page-header-clearance$|text-page-body$|visualize-paint-gutter$)/.test(property)
+      ? document.documentElement.style
+      : hostStyle;
+  const initialGlobals =
+    globalThis.__codexVisualizationInitialGlobals ?? globalThis.openai;
+  delete globalThis.__codexVisualizationInitialGlobals;
+  if (initialGlobals?.statePersistence != null) {
+    globalThis.openai ??= {};
+    globalThis.openai.statePersistence = initialGlobals.statePersistence;
+    globalThis.openai.stateModelContext = initialGlobals.stateModelContext ?? "none";
+  }
+  if (!false) {
+    return;
+  }
+  let appliedProperties = [];
+  const applyHostStyleVariables = (styleVariables) => {
+    if (styleVariables == null || typeof styleVariables !== "object") {
+      return;
+    }
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-inline-inset", typeof styleVariables["--page-content-inline-inset"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-page-header", typeof styleVariables["--page-header-clearance"] === "string",
+    );
+    document.documentElement.toggleAttribute(
+      "data-visualize-live", typeof styleVariables["--font-line-height-base"] === "string",
+    );
+    for (const property of appliedProperties) {
+      styleForProperty(property).removeProperty(property);
+    }
+    appliedProperties = [];
+    for (const [property, value] of Object.entries(styleVariables)) {
+      if (property.startsWith("--") && typeof value === "string") {
+        styleForProperty(property).setProperty(property, value);
+        appliedProperties.push(property);
+      }
+    }
+  };
+
+  const syncHostStyles = (globals) => {
+    applyHostStyleVariables(globals?.visualizationStyleVariables);
+    if (globals?.visualizationTheme != null) {
+      hostStyles.dataset.visualizationTheme = globals.visualizationTheme;
+    }
+    const sandboxDocument = globalThis.frameElement?.ownerDocument;
+    if (sandboxDocument != null && globals?.visualizationTheme != null) {
+      let colorSchemeMeta = sandboxDocument.querySelector(
+        'meta[name="color-scheme"]',
+      );
+      if (colorSchemeMeta == null) {
+        colorSchemeMeta = sandboxDocument.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        sandboxDocument.head.appendChild(colorSchemeMeta);
+      }
+      colorSchemeMeta.content = globals.visualizationTheme;
+      sandboxDocument.documentElement.style.colorScheme =
+        globals.visualizationTheme;
+      // Paint the host surface behind transparent saved visualization documents.
+      sandboxDocument.documentElement.style.backgroundColor =
+        hostStyle.getPropertyValue("--background");
+    }
+  };
+
+  syncHostStyles(initialGlobals);
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    syncHostStyles(event.detail?.globals);
+  });
+})();
+</script>
+
+
+
+
+<script>
+(() => {
+  const reportEnvironmentError = (value) => {
+    const error = value instanceof Error ? value : new Error(String(value));
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_error__",
+        {
+          message: error.message,
+          name: error.name,
+          stack: error.stack,
+        },
+      )
+      .catch(() => {});
+  };
+  const scriptSourceForRepair = (source) => {
+    if (!source) { return ""; }
+    try {
+      const base = new globalThis.URL("https://visualization.invalid/");
+      const url = new globalThis.URL(source, base);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        return url.protocol;
+      }
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      if (url.origin === base.origin && !source.startsWith("//")) {
+        return url.pathname;
+      }
+      return url.href;
+    } catch {
+      return "";
+    }
+  };
+
+  globalThis.addEventListener("error", (event) => {
+    if (event.target?.localName === "script") {
+      // A script's own onerror may render a fallback or load an alternative.
+      // Let that handler run; failures it throws still reach the global error path.
+      const handlesError = typeof event.target.onerror === "function";
+      globalThis.queueMicrotask(() => {
+        if (!handlesError && !event.defaultPrevented) {
+          const source = scriptSourceForRepair(
+            event.target.getAttribute("src")?.trim().slice(0, 2048),
+          );
+          const error = new Error(source
+            ? "Visualization script could not be loaded: " + source
+            : "Visualization script could not be loaded");
+          error.name = "VisualizationScriptLoadError";
+          reportEnvironmentError(error);
+        }
+      });
+    } else if (event.target === globalThis) {
+      // The browser defers resize notifications to another frame; no script threw.
+      if (event.error == null && (
+        event.message === "ResizeObserver loop completed with undelivered notifications." ||
+        event.message === "ResizeObserver loop limit exceeded"
+      )) {
+        return;
+      }
+      reportEnvironmentError(event.error ?? event.message);
+    }
+  }, true);
+  globalThis.addEventListener("unhandledrejection", (event) => {
+    reportEnvironmentError(event.reason);
+  });
+})();
+</script>
+<script id="codex-visualization-variants">
+(() => {
+  let previousSnapshot = "[]";
+  let roots = [];
+  const report = () => {
+    roots = Array.from(
+      document.querySelectorAll(".viz-carousel[data-active-variant]"),
+    ).slice(0, 32);
+    const selectedVariants = roots.flatMap((root, carousel) => {
+      const variant = root.dataset.activeVariant;
+      const label = root.getAttribute("aria-label")?.slice(0, 256);
+      return variant ? [{
+        carousel,
+        ...(label == null ? {} : { label }),
+        variant: variant.slice(0, 256),
+      }] : [];
+    });
+    const snapshot = JSON.stringify(selectedVariants);
+    if (snapshot !== previousSnapshot) {
+      previousSnapshot = snapshot;
+      void globalThis.openai.callTool("__codex_visualization_annotations__", {
+        type: "variants",
+        selectedVariants,
+      }).catch(() => {});
+    }
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === "attributes") || roots.some((root) => !root.isConnected)) {
+      report();
+    }
+  });
+  observer.observe(document, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-active-variant"],
+  });
+  report();
+  globalThis.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+})();
+</script>
+<script>
+(() => {
+  const selectorInRoot = (target, root) => {
+    const parts = [];
+    for (let element = target; element != null && parts.length < 64; element = element.parentElement) {
+      const id = element.id && globalThis.CSS?.escape?.(element.id);
+      if (id && id.length <= 256) {
+        const selector = ["#" + id, ...parts].join(" > ");
+        const matches = root.querySelectorAll(selector);
+        if (matches.length === 1 && matches[0] === target) {
+          return selector;
+        }
+      }
+      let index = 1;
+      for (let sibling = element.previousElementSibling; sibling != null; sibling = sibling.previousElementSibling) {
+        if (sibling.localName === element.localName) { index += 1; }
+      }
+      const tag = globalThis.CSS?.escape?.(element.localName) ?? element.localName;
+      parts.unshift(tag + ":nth-of-type(" + index + ")");
+      if (parts.join(" > ").length > 1024) { return null; }
+      if (element.parentElement == null) {
+        const selector = parts.join(" > ");
+        const matches = root.querySelectorAll(selector);
+        return matches.length === 1 && matches[0] === target ? selector : null;
+      }
+    }
+    return null;
+  };
+  const describeTarget = (element) => {
+    if (element == null || !element.isConnected) { return undefined; }
+    const tagName = element.localName.toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,63}$/.test(tagName)) { return undefined; }
+    const parts = [];
+    let current = element;
+    for (let depth = 0; depth < 16; depth += 1) {
+      const root = current.getRootNode();
+      const selector = selectorInRoot(current, root);
+      if (selector == null) { return undefined; }
+      parts.unshift(selector);
+      if (root === document) {
+        const selector = parts.length === 1 ? parts[0] : "shadow:" + parts.join(">>>");
+        if (selector.length > 1024) { return undefined; }
+        const label = (element.getAttribute("aria-label") || element.getAttribute("title") || "")
+          .replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/gu, " ")
+          .replace(/\s+/g, " ").trim().slice(0, 160);
+        return { selector, tagName, ...(label ? { label } : {}) };
+      }
+      if (!(root instanceof ShadowRoot) || root.mode !== "open") { return undefined; }
+      current = root.host;
+    }
+    return undefined;
+  };
+  let previousSnapshot = JSON.stringify({ isHovering: false });
+  const reportHover = (event, isHovering, isTouch = false, target) => {
+    const report = isTouch
+      ? { isHovering: false, pointerType: "touch" }
+      : { isHovering, ...(isHovering && target != null ? { target } : {}) };
+    const snapshot = JSON.stringify(report);
+    if (snapshot === previousSnapshot) {
+      return;
+    }
+    previousSnapshot = snapshot;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_hover__",
+        { ...report, eventTime: globalThis.performance.timeOrigin + event.timeStamp },
+      )
+      .catch(() => {});
+  };
+
+  let hoveredElement;
+  let isTouchHover = false;
+  let latestHover = null;
+  let latestResetTime = 0;
+  const handlePointerHover = (event) => {
+    const isTouch = event.pointerType === "touch";
+    const element = isTouch ? undefined : event.composedPath().find((element) => element instanceof Element);
+    latestHover = { event, element, isTouch };
+    if (event.type === "pointermove" && element === hoveredElement && isTouch === isTouchHover) {
+      return;
+    }
+    hoveredElement = element;
+    isTouchHover = isTouch;
+    reportHover(event, !isTouch, isTouch, isTouch ? undefined : describeTarget(element));
+  };
+  const clearHover = (event) => {
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    reportHover(event, false);
+  };
+  globalThis.addEventListener("openai:set_globals", (event) => {
+    const resetTime = event.detail?.globals?.visualizationHoverReset;
+    if (typeof resetTime !== "number" || !Number.isFinite(resetTime) || resetTime <= latestResetTime) {
+      return;
+    }
+    latestResetTime = resetTime;
+    const latest = latestHover;
+    hoveredElement = undefined;
+    isTouchHover = false;
+    latestHover = null;
+    previousSnapshot = JSON.stringify({ isHovering: false });
+    // A host-observed exit can arrive after the pointer has already reentered.
+    if (latest != null && globalThis.performance.timeOrigin + latest.event.timeStamp > resetTime) {
+      latestHover = latest;
+      hoveredElement = latest.element;
+      isTouchHover = latest.isTouch;
+      reportHover(latest.event, !latest.isTouch, latest.isTouch,
+        latest.isTouch ? undefined : describeTarget(latest.element));
+    }
+  });
+  globalThis.addEventListener("pointerover", handlePointerHover, { capture: true });
+  // Moves between descendants in one shadow root do not emit pointerover outside
+  // that root. The identity guard avoids selector work while a target is unchanged.
+  globalThis.addEventListener("pointermove", handlePointerHover, { capture: true });
+  globalThis.addEventListener(
+    "pointerout",
+    (event) => {
+      if (event.pointerType !== "touch" && event.relatedTarget == null) {
+        clearHover(event);
+      }
+    },
+    { capture: true },
+  );
+  globalThis.addEventListener("pagehide", clearHover);
+})();
+</script>
+<script>
+(() => {
+  const report = (method) => {
+    void globalThis.openai.callTool("__codex_inline_visualization_input__", { method }).catch(() => {});
+  };
+  globalThis.addEventListener("pointerdown", () => report("pointer"), { capture: true });
+  globalThis.addEventListener("keydown", (event) => {
+    if (!event.isComposing && event.key !== "Shift" && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      report(["Tab","ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key) ? "keyboard-navigation" : "keyboard");
+    }
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const bubbledClicks = new WeakSet();
+  const interactiveSelector = [
+    "button", "input", "select", "textarea", "label", "summary", "a[href]",
+    "audio[controls]", "video[controls]", "[onclick]", "[data-visualization-interactive]",
+    '[contenteditable]:not([contenteditable="false"])',
+    ...[
+      "button", "checkbox", "combobox", "gridcell", "link", "listbox",
+      "menuitem", "menuitemcheckbox", "menuitemradio", "option", "radio",
+      "scrollbar", "searchbox", "slider", "spinbutton", "switch", "tab",
+      "textbox", "treeitem",
+    ].map((role) => '[role~="' + role + '"]'),
+  ].join(",");
+
+  globalThis.addEventListener("click", (event) => bubbledClicks.add(event));
+  globalThis.addEventListener("click", (event) => {
+    // Capture the path before a control can remove itself. Custom delegated
+    // controls can opt in with data-visualization-interactive.
+    const elements = event.composedPath().filter((target) => target instanceof Element);
+    const control = elements.find((element) => element.matches(interactiveSelector));
+    const widgetControl = event.isTrusted && control != null &&
+      !control.matches('img, [role~="img"]') &&
+      !elements.some((element) => element.matches('a[href], [role~="link"]'));
+    const isInteractiveTarget = control != null || elements.some((element) =>
+      element.hasAttribute("tabindex") && element.tabIndex >= 0) ||
+      (elements[0] != null && getComputedStyle(elements[0]).cursor === "pointer");
+    // Use a task, not a microtask: native dispatch can run microtasks between
+    // listeners. Propagation flags are reset when dispatch finishes:
+    // https://dom.spec.whatwg.org/#concept-event-dispatch
+    globalThis.setTimeout(() => {
+      void globalThis.openai.callTool("__codex_inline_visualization_click__", {
+        ...(widgetControl ? {widgetControl: true} : {}),
+        isInteractive: isInteractiveTarget || event.defaultPrevented ||
+          (event.bubbles && !bubbledClicks.has(event)),
+      }).catch(() => {});
+    }, 0);
+  }, { capture: true });
+})();
+</script>
+<script>
+(() => {
+  const handlesArrows = (element) => element.matches('input, textarea, select, [role="slider"], [role="spinbutton"], [role="combobox"], [role="listbox"], [role="grid"], [role="tree"], [role="tablist"], [role="menu"]') ||
+    (element.scrollWidth > element.clientWidth && ["auto", "scroll"].includes(globalThis.getComputedStyle(element).overflowX));
+  globalThis.addEventListener("keydown", (event) => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+      event.shiftKey || !["ArrowLeft", "ArrowRight", "Escape"].includes(event.key)) {
+      return;
+    }
+    const elements = event.composedPath().filter((node) => node instanceof HTMLElement);
+    if (event.key !== "Escape" && (globalThis.openai?.displayMode !== "fullscreen" ||
+      elements[0]?.matches(":read-write") || elements.some(handlesArrows))) { return; }
+    // Let the widget handle the key before forwarding it across the sandbox.
+    globalThis.setTimeout(() => {
+      if (!event.defaultPrevented && globalThis.openai?.displayMode === "fullscreen") {
+        void globalThis.openai.callTool("__codex_inline_visualization_preview_key__", {
+          key: event.key,
+        }).catch(() => {});
+      }
+    }, 0);
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+<script>
+(() => {
+  const contentRange = document.createRange();
+  let waitingForStreamRoot = false ? document.querySelector("main") : null;
+  const markStreamReady = () => {
+    waitingForStreamRoot = null;
+    globalThis.removeEventListener("openai:set_globals", onStreamGlobals);
+    void globalThis.openai.callTool("__codex_inline_visualization_ready__", {}).catch(() => {});
+  };
+  const onStreamGlobals = (event) => {
+    const update = event.detail?.globals?.__appBlockStream;
+    if (update?.isFinal) {
+      markStreamReady();
+    } else if (update != null) {
+      scheduleHeightReport();
+    }
+  };
+  const measureChild = (child, bodyStyle) => {
+    const rect = child.getBoundingClientRect();
+    // Child margins can collapse above the root without adding to its height.
+    // The host adds body padding separately.
+    return Math.max(child.scrollHeight, rect.height) + Math.max(
+      0,
+      rect.top - document.body.getBoundingClientRect().top - parseFloat(bodyStyle.paddingTop),
+    );
+  };
+  let previousMeasurement = null;
+  let lastReportedHeight;
+  let heightReportTimer = null;
+  const reportHeight = () => {
+    const bodyChildren = Array.from(document.body.children).filter(
+      (element) =>
+        element.tagName !== "SCRIPT" &&
+        element.tagName !== "STYLE" &&
+        element.getAttribute("role") !== "tooltip",
+    );
+    const bodyStyle = globalThis.getComputedStyle(document.body);
+    const viewportWidth = globalThis.innerWidth;
+    const gutter = 2 * parseFloat(bodyStyle.getPropertyValue("--visualize-paint-gutter"));
+    // Follow the host inset even when the guest adds its own body padding.
+    const pageInset = parseFloat(bodyStyle.getPropertyValue("--page-content-inline-inset"));
+    const inlinePadding = Number.isFinite(pageInset) ? 2 * pageInset : gutter;
+    const contentWidth = Math.max(0, Math.round(viewportWidth - (
+      Number.isFinite(inlinePadding) ? inlinePadding : parseFloat(bodyStyle.paddingLeft) + parseFloat(bodyStyle.paddingRight)
+    )));
+    let contentHeight;
+    if (bodyChildren.length === 0) {
+      contentRange.selectNodeContents(document.body);
+      contentHeight = contentRange.getBoundingClientRect().height;
+    } else if (bodyChildren.length === 1) {
+      contentHeight = measureChild(bodyChildren[0], bodyStyle);
+    } else {
+      const bodyTop = document.body.getBoundingClientRect().top;
+      contentHeight = Math.max(
+        ...bodyChildren.map(
+          (bodyChild) => bodyChild.getBoundingClientRect().bottom - bodyTop,
+        ),
+      );
+    }
+    // A short first line is drawable before the chart is tall enough for a graphical preview.
+    // Check before deduplicating height: text can arrive inside a fixed-height empty box.
+    if (waitingForStreamRoot != null && contentWidth > 0 && (
+      contentHeight >= 32 ||
+      (contentHeight > 0 && waitingForStreamRoot.innerText.trim() !== "")
+    )) {
+      markStreamReady();
+    }
+    const viewportHeight = globalThis.innerHeight;
+    const previous = previousMeasurement;
+    const sameWidth = viewportWidth === previous?.viewportWidth && contentWidth === previous.contentWidth;
+    // At fractional zoom, innerHeight and CSS heights can round a pixel apart.
+    const matchesViewport = (height) => Math.abs(height - viewportHeight) <= 1;
+    const root = bodyChildren.length === 1 ? bodyChildren[0] : null;
+    const minimum = root && parseFloat(globalThis.getComputedStyle(root).minHeight);
+    let initialMinimum = matchesViewport(minimum) ? minimum : null;
+    let tracksViewportHeight = false;
+    if (
+      lastReportedHeight > 0 &&
+      initialMinimum != null &&
+      root === previous?.root &&
+      previous.initialMinimum != null
+    ) {
+      // Keep the same minimum while waiting for the host to resize the frame
+      // and when it acknowledges our height with the paint gutter added.
+      if (gutter > 0 && (
+        viewportHeight === previous.viewportHeight ||
+        matchesViewport(Math.ceil(lastReportedHeight) + gutter)
+      )) {
+        initialMinimum = previous.initialMinimum;
+        // A width-based minimum can match the viewport during a drag. Wait
+        // for a height-only resize before treating the match as feedback.
+        tracksViewportHeight = previous.tracksViewportHeight ||
+          (sameWidth && !matchesViewport(previous.viewportHeight));
+      }
+    }
+    previousMeasurement = {
+      contentHeight, contentWidth, viewportHeight, viewportWidth, root, initialMinimum, tracksViewportHeight,
+    };
+
+    // Measure wrapped content at the original minimum. Also correct any
+    // growth reported before the first height-only resize.
+    if (tracksViewportHeight && !matchesViewport(initialMinimum) && matchesViewport(contentHeight)) {
+      if (sameWidth && (previous.tracksViewportHeight || previous.viewportHeight === initialMinimum)) {
+        return;
+      }
+      const authoredStyle = root.getAttribute("style");
+      root.setAttribute("style", root.style.cssText + " min-height: " + initialMinimum + "px !important;");
+      try {
+        contentHeight = measureChild(root, bodyStyle);
+      } finally {
+        if (authoredStyle == null) {
+          root.removeAttribute("style");
+        } else {
+          root.setAttribute("style", authoredStyle);
+        }
+      }
+      if (sameWidth && contentHeight === lastReportedHeight) {
+        return;
+      }
+    } else if (
+      sameWidth &&
+      contentHeight - previous.contentHeight === viewportHeight - previous.viewportHeight
+    ) {
+      return;
+    }
+    lastReportedHeight = contentHeight;
+    void globalThis.openai
+      .callTool(
+        "__codex_inline_visualization_height__",
+        { height: contentHeight, width: contentWidth },
+      )
+      .catch(() => {});
+  };
+  const scheduleHeightReport = () => {
+    if (heightReportTimer != null) {
+      return;
+    }
+    // Offscreen frames can suspend animation callbacks while their content loads.
+    heightReportTimer = globalThis.setTimeout(() => {
+      heightReportTimer = null;
+      reportHeight();
+    }, 0);
+  };
+
+  const resizeObserver = new ResizeObserver(scheduleHeightReport);
+  const observeBodyChildren = () => {
+    for (const element of document.body.children) {
+      resizeObserver.observe(element);
+    }
+  };
+  resizeObserver.observe(document.body);
+  observeBodyChildren();
+  new MutationObserver(() => {
+    observeBodyChildren();
+    scheduleHeightReport();
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["style", "class", "height", "width"],
+  });
+  globalThis.addEventListener("resize", scheduleHeightReport);
+  if (waitingForStreamRoot != null) {
+    globalThis.addEventListener("openai:set_globals", onStreamGlobals);
+    if (globalThis.openai?.__appBlockStream?.isFinal) {
+      markStreamReady();
+    }
+  }
+  reportHeight();
+})();
+</script>
+<style>
+html, body {
+  scrollbar-width: none !important;
+  
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; }
+</style>
+
+
+</body></html>

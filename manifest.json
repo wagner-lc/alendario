@@ -1,0 +1,27 @@
+
+{
+    "id": "/",
+    "name": "Alendário",
+    "short_name": "Alendário",
+    "description": "Calendário pessoal de trabalho e registro de ponto.",
+    "lang": "pt-BR",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#16794b",
+    "icons": [
+        {
+            "src": "/assets/img/pwa-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/assets/img/pwa-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

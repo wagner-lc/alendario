@@ -1,0 +1,5 @@
+SUBSTITUA o bloco inicial de api/inicializar.php (as duas inclusões separadas de sessao.php e conexao.php) por:
+
+require_once __DIR__ . '/../config/autenticacao.php';
+
+O restante do arquivo, começando pelo bloco RESPOSTA JSON, permanece exatamente como está.
